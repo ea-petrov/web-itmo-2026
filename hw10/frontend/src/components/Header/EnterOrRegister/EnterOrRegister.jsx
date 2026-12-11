@@ -25,7 +25,10 @@ const EnterOrRegister = ({login, setLogin}) => {
                         router("enter")
                         event.preventDefault()
                     }}>Enter</a>
-                    <a href="#">Register</a>
+                    <a href="#" onClick={(event) => {
+                        router("/register")
+                        event.preventDefault()
+                    }}>Register</a>
                 </>
             }
         </div>

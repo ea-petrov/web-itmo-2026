@@ -1,6 +1,7 @@
 import './App.css';
 import Enter from "./components/Middle/Main/Enter/Enter";
 import Index from "./components/Middle/Main/Index/Index";
+import Register from "./components/Middle/Main/Register/Register";
 import React, {useEffect, useState} from "react";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
 import Application from "./Application";
@@ -42,6 +43,10 @@ function App() {
                     <Route
                         exact path={'/enter'}
                         element={<Application setLogin={setLogin} login={login} page={<Enter setLogin={setLogin}/>}/>}
+                    />
+                    <Route
+                        path="/register"
+                        element={<Application setLogin={setLogin} login={login} page={<Register setLogin={setLogin}/>}/>}
                     />
                     <Route
                         exact path={'/users'}
