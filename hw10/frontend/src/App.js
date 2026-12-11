@@ -2,14 +2,16 @@ import './App.css';
 import Enter from "./components/Middle/Main/Enter/Enter";
 import Index from "./components/Middle/Main/Index/Index";
 import React, {useEffect, useState} from "react";
-import {BrowserRouter, Route, Routes} from "react-router-dom";
+import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
 import Application from "./Application";
 import User from "./components/Middle/Main/User/User";
+import NotFound from "./components/Middle/Main/NotFound/NotFound";
 import axios from "axios";
 
 function App() {
 
     const [login, setLogin] = useState(null)
+    const [authChecked, setAuthChecked] = useState(false)
     useEffect(() => {
         if (localStorage.getItem("jwt")){
             axios.get("/api/jwt", {
@@ -21,7 +23,11 @@ function App() {
                 setLogin(response.data.login)
             }).catch((error)=>{
                 console.log(error)
-            })
+            }).finally(() => {
+                setAuthChecked(true);
+            });
+        } else {
+            setAuthChecked(true)
         }
     }, []);
 
@@ -35,11 +41,19 @@ function App() {
                     />
                     <Route
                         exact path={'/enter'}
-                        element={<Application login={login} page={<Enter setLogin={setLogin}/>}/>}
+                        element={<Application setLogin={setLogin} login={login} page={<Enter setLogin={setLogin}/>}/>}
                     />
                     <Route
-                        exact path="/users"
-                        element={<Application login={login} page={<User/>}/>}
+                        exact path={'/users'}
+                        element={authChecked ? (login ? <Application setLogin={setLogin} login={login} page={<User/>}/> : <Navigate to="/enter" replace/>) : ' '}
+                    />
+                    <Route
+                        exact path={'404'}
+                        element={<Application setLogin={setLogin} login={login} page={<NotFound/>}/>}
+                    />
+                    <Route
+                        exact path={'*'}
+                        element={<Navigate to="/404" replace/>}
                     />
                 </Routes>
             </BrowserRouter>
