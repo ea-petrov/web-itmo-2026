@@ -36,7 +36,7 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     <Route
-                        index={true}
+                        exact path={'/'}
                         element={<Application setLogin={setLogin} login={login} page={<Index/>}/>}
                     />
                     <Route

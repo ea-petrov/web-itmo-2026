@@ -11,7 +11,7 @@ const Middle = ({posts, page}) => {
         <div className="middle">
             {aside}
             <main>
-                {page}
+                {React.cloneElement(page, {posts})}
             </main>
         </div>
     );

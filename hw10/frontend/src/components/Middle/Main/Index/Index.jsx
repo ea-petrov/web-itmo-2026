@@ -1,17 +1,27 @@
 import React from 'react';
 
-const Index = () => {
-    return (
-        <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium adipisci asperiores culpa
-            cupiditate deserunt eaque esse eum explicabo molestiae nam nemo nisi, nostrum numquam, pariatur quae
-            quia quod sed vel veritatis voluptates. Aliquam distinctio facere illo laborum libero natus odio officia
-            officiis placeat, provident recusandae rem reprehenderit saepe tempore totam vero, voluptatibus? A ad
-            autem deleniti dignissimos ea error ex, inventore ipsum molestias omnis quae quam quo, repellat,
-            reprehenderit tenetur? A amet aperiam assumenda aut autem, delectus dicta eaque earum explicabo fugit in
-            iusto nulla quas quis quos ratione, rem saepe temporibus ut vitae. Dicta fugit libero maxime quas qui.
-        </div>
-    )
+const Index = ({posts}) => {
+    if (posts) {
+        const sortedPosts = [...posts].sort((a, b) => new Date(b.creationTime) - new Date(a.creationTime))
+
+        return (
+            <div>
+                {sortedPosts.map((post) =>
+                    <article key={post.id}>
+                        <div className="title">
+                            {post.title}
+                        </div>
+                        <div className="information">
+                            Author: {post.user.login} Creation Time: {new Date(post.creationTime).toLocaleString()}
+                        </div>
+                        <div className="body">
+                            <p>{post.text}</p>
+                        </div>
+                    </article>
+                )}
+            </div>
+        );
+    }
 };
 
 export default Index;
