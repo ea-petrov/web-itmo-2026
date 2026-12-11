@@ -14,7 +14,12 @@ const Navigation = ({login}) => {
                         router("/")
                     }}>Home</a>
                 </li>
-                <li><a href="">Users</a></li>
+                <li>
+                    <a href="" onClick={(event) => {
+                        event.preventDefault()
+                        router("/users")
+                    }}>Users</a>
+                </li>
                 {login
                     ?
                     <li>

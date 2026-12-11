@@ -4,6 +4,7 @@ import Index from "./components/Middle/Main/Index/Index";
 import React, {useEffect, useState} from "react";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import Application from "./Application";
+import User from "./components/Middle/Main/User/User";
 import axios from "axios";
 
 function App() {
@@ -35,6 +36,10 @@ function App() {
                     <Route
                         exact path={'/enter'}
                         element={<Application login={login} page={<Enter setLogin={setLogin}/>}/>}
+                    />
+                    <Route
+                        exact path="/users"
+                        element={<Application login={login} page={<User/>}/>}
                     />
                 </Routes>
             </BrowserRouter>
