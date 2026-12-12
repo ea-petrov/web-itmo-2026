@@ -9,6 +9,7 @@ import User from "./components/Middle/Main/User/User";
 import NotFound from "./components/Middle/Main/NotFound/NotFound";
 import axios from "axios";
 import WritePost from "./components/Middle/Main/WritePost/WritePost";
+import Post from "./components/Middle/Main/Post/Post";
 
 function App() {
 
@@ -65,6 +66,10 @@ function App() {
                     <Route
                         exact path={'/create_post'}
                         element={<Application setLogin={setLogin} login={login} posts={posts} loadPosts={loadPosts} page={<WritePost/>}/>}
+                    />
+                    <Route
+                        exact path={'/posts/:id'}
+                        element={<Application setLogin={setLogin} login={login} posts={posts} loadPosts={loadPosts} page={<Post/>}/>}
                     />
                     <Route
                         exact path={'/404'}

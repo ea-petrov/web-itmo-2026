@@ -1,4 +1,5 @@
 import React from 'react';
+import {Link} from "react-router-dom";
 
 const Section = ({post}) => {
     return (
@@ -10,7 +11,7 @@ const Section = ({post}) => {
                 <p style={{whiteSpace: "pre-wrap"}}>{post.text}</p>
             </div>
             <div className="footer">
-                <a href="#">View all</a>
+                <Link to={`/posts/${post.id}`}>View all</Link>
             </div>
         </section>
     );
