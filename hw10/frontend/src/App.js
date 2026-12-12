@@ -8,11 +8,21 @@ import Application from "./Application";
 import User from "./components/Middle/Main/User/User";
 import NotFound from "./components/Middle/Main/NotFound/NotFound";
 import axios from "axios";
+import WritePost from "./components/Middle/Main/WritePost/WritePost";
 
 function App() {
 
     const [login, setLogin] = useState(null)
     const [authChecked, setAuthChecked] = useState(false)
+    const [posts, setPosts] = useState(null)
+    const loadPosts = () => {
+        return axios.get("/api/posts").then((response) => {
+            setPosts(response.data)
+        })
+    }
+    useEffect(() => {
+        loadPosts().catch((error) => console.log(error))
+    }, []);
     useEffect(() => {
         if (localStorage.getItem("jwt")){
             axios.get("/api/jwt", {
@@ -38,23 +48,27 @@ function App() {
                 <Routes>
                     <Route
                         exact path={'/'}
-                        element={<Application setLogin={setLogin} login={login} page={<Index/>}/>}
+                        element={<Application posts={posts} loadPosts={loadPosts} setLogin={setLogin} login={login} page={<Index/>}/>}
                     />
                     <Route
                         exact path={'/enter'}
-                        element={<Application setLogin={setLogin} login={login} page={<Enter setLogin={setLogin}/>}/>}
+                        element={<Application posts={posts} loadPosts={loadPosts} setLogin={setLogin} login={login} page={<Enter setLogin={setLogin}/>}/>}
                     />
                     <Route
                         path="/register"
-                        element={<Application setLogin={setLogin} login={login} page={<Register setLogin={setLogin}/>}/>}
+                        element={<Application posts={posts} loadPosts={loadPosts} setLogin={setLogin} login={login} page={<Register setLogin={setLogin}/>}/>}
                     />
                     <Route
                         exact path={'/users'}
-                        element={authChecked ? (login ? <Application setLogin={setLogin} login={login} page={<User/>}/> : <Navigate to="/enter" replace/>) : ' '}
+                        element={authChecked ? (login ? <Application posts={posts} loadPosts={loadPosts} setLogin={setLogin} login={login} page={<User/>}/> : <Navigate to="/enter" replace/>) : ' '}
                     />
                     <Route
-                        exact path={'404'}
-                        element={<Application setLogin={setLogin} login={login} page={<NotFound/>}/>}
+                        exact path={'/create_post'}
+                        element={<Application setLogin={setLogin} login={login} posts={posts} loadPosts={loadPosts} page={<WritePost/>}/>}
+                    />
+                    <Route
+                        exact path={'/404'}
+                        element={<Application posts={posts} loadPosts={loadPosts} setLogin={setLogin} login={login} page={<NotFound/>}/>}
                     />
                     <Route
                         exact path={'*'}

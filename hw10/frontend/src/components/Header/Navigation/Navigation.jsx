@@ -25,6 +25,7 @@ const Navigation = ({login}) => {
                     <li>
                         <a href="" onClick={(event)=>{
                             event.preventDefault()
+                            router("/create_post")
                         }}>
                             Write Post
                         </a>

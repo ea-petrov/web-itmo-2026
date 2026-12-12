@@ -14,6 +14,10 @@ public class PostService {
         this.postRepository = postRepository;
     }
 
+    public void save(Post post) {
+        postRepository.save(post);
+    }
+
     public List<Post> findAll() {
         return postRepository.findAllByOrderByCreationTimeDesc();
     }

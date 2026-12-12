@@ -15,7 +15,7 @@ const Index = ({posts}) => {
                             Author: {post.user.login} Creation Time: {new Date(post.creationTime).toLocaleString()}
                         </div>
                         <div className="body">
-                            <p>{post.text}</p>
+                            <p style={{whiteSpace: "pre-wrap"}}>{post.text}</p>
                         </div>
                     </article>
                 )}

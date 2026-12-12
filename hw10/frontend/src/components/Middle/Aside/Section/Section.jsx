@@ -7,7 +7,7 @@ const Section = ({post}) => {
                 {post.title}
             </div>
             <div className="body">
-                {post.text}
+                <p style={{whiteSpace: "pre-wrap"}}>{post.text}</p>
             </div>
             <div className="footer">
                 <a href="#">View all</a>

@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import Aside from "./Aside/Aside";
 
-const Middle = ({posts, page}) => {
+const Middle = ({posts, page, loadPosts}) => {
 
     const aside = useMemo(() => {
         return (<Aside posts={posts}/>)
@@ -11,7 +11,7 @@ const Middle = ({posts, page}) => {
         <div className="middle">
             {aside}
             <main>
-                {React.cloneElement(page, {posts})}
+                {React.cloneElement(page, {posts, loadPosts})}
             </main>
         </div>
     );
